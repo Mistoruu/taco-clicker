@@ -1,0 +1,321 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+}
+
+.login-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.login-card {
+  background: #16213e;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+
+.login-card h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.login-card h2 {
+  font-size: 1rem;
+  color: #aaa;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.login-form input {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #0f3460;
+  color: #eee;
+  font-size: 0.9rem;
+  outline: none;
+}
+.login-form input:focus {
+  border-color: #e94560;
+}
+.login-form input::placeholder {
+  color: #777;
+}
+
+.login-btn {
+  padding: 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background: #e94560;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.3rem;
+}
+.login-btn:hover {
+  background: #d63050;
+}
+
+.login-error {
+  color: #ff6b6b;
+  font-size: 0.8rem;
+}
+
+.login-switch {
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+  color: #888;
+}
+.login-switch span {
+  color: #e94560;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.app {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "scoreboard game store"
+    "footer footer footer";
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  height: 100vh;
+  max-height: 100vh;
+}
+
+.header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #e94560;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.user-section {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.6rem;
+  background: rgba(255,255,255,0.15);
+  border-radius: 4px;
+}
+
+.reset-btn, .logout-btn {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: transparent;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.reset-btn:hover, .logout-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.game {
+  grid-area: game;
+  display: flex;
+  flex-direction: column;
+  background: #16213e;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.score {
+  text-align: center;
+  padding: 1rem;
+  background: #0f3460;
+  border-bottom: 2px solid #e94560;
+}
+
+.cookie-count {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.score-stats {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-top: 0.25rem;
+}
+
+.clicker {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  user-select: none;
+}
+
+.taco-btn {
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.taco-btn:hover { transform: scale(1.05); }
+.taco-btn.taco-click { transform: scale(0.9); }
+
+.taco-emoji {
+  font-size: 8rem;
+  display: block;
+}
+
+.click-hint {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.store {
+  grid-area: store;
+  background: #16213e;
+  border-radius: 8px;
+  padding: 0.75rem;
+  overflow-y: auto;
+}
+
+.store h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #e94560;
+}
+
+.store h3 {
+  font-size: 0.85rem;
+  margin: 0.75rem 0 0.35rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.store-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.store-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #0f3460;
+  color: #eee;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s, opacity 0.2s;
+  font-size: 0.8rem;
+}
+
+.store-item.can-buy { border-color: #e94560; }
+.store-item.can-buy:hover { background: #1a3a6e; }
+.store-item.cant-buy { opacity: 0.45; cursor: default; }
+
+.item-icon { font-size: 1.3rem; }
+
+.item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.item-name { font-weight: 600; font-size: 0.8rem; }
+.item-detail { font-size: 0.7rem; color: #aaa; }
+
+.item-owned {
+  background: #e94560;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.scoreboard {
+  grid-area: scoreboard;
+  background: #16213e;
+  border-radius: 8px;
+  padding: 0.75rem;
+  overflow-y: auto;
+}
+
+.scoreboard h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #e94560;
+}
+
+.scoreboard h3 {
+  font-size: 0.85rem;
+  margin: 0.75rem 0 0.35rem;
+  color: #aaa;
+}
+
+.stats-list, .achievements-list {
+  list-style: none;
+  font-size: 0.8rem;
+}
+
+.stats-list li {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid #222;
+}
+
+.achievements-list li {
+  padding: 0.2rem 0;
+}
+.achievements-list .unlocked { color: #f0c040; }
+.achievements-list .locked { color: #444; text-decoration: line-through; }
+
+.footer {
+  grid-area: footer;
+  text-align: center;
+  padding: 0.4rem;
+  font-size: 0.75rem;
+  color: #555;
+  background: #16213e;
+  border-radius: 8px;
+}
